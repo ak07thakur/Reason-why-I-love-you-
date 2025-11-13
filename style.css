@@ -1,0 +1,182 @@
+
+/* Basic Setup & Dark Romantic Theme */
+body {
+    font-family: 'Garamond', 'Georgia', serif;
+    background: linear-gradient(135deg, #1d000f, #2c001e, #0f000f);
+    color: #ffe8f0;
+    text-align: center;
+    overflow: hidden; 
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: default; 
+}
+
+.screen {
+    width: 90%;
+    max-width: 600px;
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: #ff85b1;
+    text-shadow: 0 0 10px #ff85b1, 0 0 20px #ff85b1;
+}
+
+h2 {
+    font-size: 2.5rem;
+    color: #ffc2d9;
+    text-shadow: 0 0 8px #ffc2d9;
+}
+
+/* 1. Magical Heart Trail */
+#mouse-trail-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.trail-heart {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #ff4d88;
+    animation: fadeOutUp 1s ease-out forwards;
+    text-shadow: 0 0 8px #ff4d88;
+}
+
+@keyframes fadeOutUp {
+    from { opacity: 1; transform: translateY(0) scale(1); }
+    to { opacity: 0; transform: translateY(-30px) scale(0.5); }
+}
+
+/* 2. Pulsing Heart Intro */
+#start-heart {
+    font-size: 5rem;
+    margin-top: 30px;
+    cursor: pointer;
+    text-shadow: 0 0 20px #ff4d88;
+    animation: pulse 1.5s infinite ease-in-out;
+    transition: transform 0.3s;
+}
+
+#start-heart:hover {
+    transform: scale(1.2);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.15); opacity: 1; }
+}
+
+/* 3. Reason Cards & Animation */
+#reasons-list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    perspective: 1000px;
+}
+
+.reason-card {
+    background: rgba(255, 133, 177, 0.1);
+    border: 1px solid rgba(255, 133, 177, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    width: 80%;
+    font-size: 1.6rem;
+    box-shadow: 0 0 15px rgba(255, 133, 177, 0.2);
+    opacity: 0; 
+    animation: flipIn 1s forwards;
+}
+
+@keyframes flipIn {
+    from { opacity: 0; transform: rotateY(-90deg) scale(0.8); }
+    to { opacity: 1; transform: rotateY(0) scale(1); }
+}
+
+/* Featured Final Card Style (Soft Gold Glow) */
+.reason-card.featured {
+    background: rgba(255, 223, 115, 0.15); 
+    border: 1px solid rgba(255, 223, 115, 0.5);
+    color: #fff;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(255, 223, 115, 0.4);
+    transform: scale(1.05);
+}
+
+/* 4. "Growing Yes" & "Running No" Buttons */
+.button-container {
+    position: relative;
+    min-height: 100px;
+}
+
+button {
+    font-family: 'Garamond', 'Georgia', serif;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    margin: 10px;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+}
+
+#yes-button {
+    background-color: #ff4d88;
+    color: white;
+    transition: all 0.3s ease-in-out; 
+}
+
+#no-button {
+    background-color: #555;
+    color: #ccc;
+    position: absolute;
+    transition: all 0.2s linear;
+}
+
+/* 5. "Celebration" Finale */
+#final-message-screen {
+    animation: zoomIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes zoomIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+/* Floating Hearts Background */
+.hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+.heart {
+    position: absolute;
+    font-size: 1.5rem;
+    color: #ff4d88;
+    opacity: 0;
+    animation: floatUp 10s linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh); opacity: 0; }
+    10% { opacity: 0.7; }
+    90% { opacity: 0.7; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
